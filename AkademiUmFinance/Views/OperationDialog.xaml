@@ -1,0 +1,66 @@
+﻿<Window x:Class="AkademiUmFinance.Views.OperationDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Финансовая операция" Width="460"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <StackPanel Margin="18">
+        <TextBlock x:Name="HeaderText" Text="Новая операция" FontSize="15" FontWeight="Bold" Foreground="#234B82" Margin="0,0,0,12"/>
+
+        <TextBlock Text="Дата операции:"/>
+        <DatePicker x:Name="DateBox" Margin="0,2,0,8"/>
+
+        <TextBlock Text="Сумма (BYN):"/>
+        <TextBox x:Name="AmountBox" Padding="4" Margin="0,2,0,4"/>
+
+        <!-- Кнопки быстрого выбора суммы для доходов -->
+        <WrapPanel x:Name="QuickAmountPanel" Margin="0,0,0,8">
+            <Button Content="25 BYN" Tag="25.00" Padding="8,2" Margin="0,0,6,0" FontSize="11" Click="QuickAmount_Click"/>
+            <Button Content="105 BYN" Tag="105.00" Padding="8,2" Margin="0,0,6,0" FontSize="11" Click="QuickAmount_Click"/>
+            <Button Content="115 BYN" Tag="115.00" Padding="8,2" Margin="0,0,6,0" FontSize="11" Click="QuickAmount_Click"/>
+            <Button Content="130 BYN" Tag="130.00" Padding="8,2" Margin="0,0,0,0" FontSize="11" Click="QuickAmount_Click"/>
+        </WrapPanel>
+
+        <TextBlock Text="Способ оплаты:"/>
+        <ComboBox x:Name="PaymentCombo" DisplayMemberPath="Value" SelectedValuePath="Key" Margin="0,2,0,8"/>
+
+        <!-- Поля дохода -->
+        <StackPanel x:Name="IncomePanel">
+            <TextBlock Text="Воспитанник:"/>
+            <ComboBox x:Name="ChildCombo" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Направление обучения:"/>
+            <ComboBox x:Name="DirectionBox" IsEditable="True" IsTextSearchEnabled="False"
+                      StaysOpenOnEdit="True" Padding="4" Margin="0,2,0,8"
+                      TextBoxBase.TextChanged="DirectionBox_TextChanged"/>
+
+            <CheckBox x:Name="SubscriptionCheck" Content="Оплата месячного абонемента" IsChecked="True" Margin="0,4,0,8"/>
+        </StackPanel>
+
+        <!-- Поля расхода -->
+        <StackPanel x:Name="ExpensePanel" Visibility="Collapsed">
+            <TextBlock Text="Статья затрат:"/>
+            <ComboBox x:Name="CategoryCombo" DisplayMemberPath="Value" SelectedValuePath="Key" Margin="0,2,0,8"/>
+
+            <!-- Блок быстрого выбора сотрудника при выплате зарплаты -->
+            <StackPanel x:Name="EmployeeSelectPanel" Visibility="Collapsed">
+                <TextBlock Text="Выбор работника (автозаполнение ФИО и оклада):"/>
+                <ComboBox x:Name="EmployeeCombo" Margin="0,2,0,8"/>
+            </StackPanel>
+
+            <TextBlock Text="Получатель (контрагент):"/>
+            <ComboBox x:Name="CounterpartyBox" IsEditable="True" Padding="4" Margin="0,2,0,8"/>
+
+            <TextBlock Text="Номер документа (чека / ПП):"/>
+            <TextBox x:Name="DocNumberBox" Padding="4" Margin="0,2,0,8"/>
+        </StackPanel>
+
+        <TextBlock Text="Назначение / комментарий:"/>
+        <TextBox x:Name="DescriptionBox" Padding="4" Margin="0,2,0,14"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Сохранить" Width="105" Background="#234B82" Foreground="White" IsDefault="True" Click="Save_Click"/>
+            <Button Content="Отмена" Width="90" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
